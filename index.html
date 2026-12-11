@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversores Rápidos | Porcentajes, Impuestos y Cálculos Diarios</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2317292521938938"
+       crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #172033;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --ok: #34d399;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #132038 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.82);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 62px;
+    }
+
+    .brand {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 40px 0 24px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #7dd3fc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 68ch;
+      font-size: 1rem;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 24px 0 32px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .panel-tag {
+      font-size: 0.8rem;
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #06121e;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:active { transform: translateY(1px); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .metric-card {
+      background: rgba(9, 13, 22, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .metric-value.highlight { color: var(--accent); }
+    .metric-value.positive { color: var(--ok); }
+
+    .section-title {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      margin: 0 0 14px;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 52px;
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    .disclaimer {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="https://jbrayhang.github.io/">
+        <span class="brand-dot"></span>
+        <span>JBrayhanG · Conversores</span>
+      </a>
+      <nav class="nav-links">
+        <a href="https://jbrayhang.github.io/">Inicio</a>
+        <a href="https://jbrayhang.github.io/calculadoras-finanzas/">Finanzas</a>
+        <a href="https://jbrayhang.github.io/JBrayhanG-comisiones-freelance/">Comisiones</a>
+        <a href="https://jbrayhang.github.io/calculadoras-finanzas/contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="trust-pill">Cálculo instantáneo · Sin registro · Uso orientativo</div>
+      <h1>Conversores Rápidos de Porcentajes e Impuestos</h1>
+      <p class="subtitle">
+        Resuelve cálculos de porcentajes, recargos, IVA o descuentos en segundos con un desglose claro y transparente.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Calculadora de porcentajes e impuestos">
+      <div class="panel-header">
+        <h2>Calculadora de Porcentaje, Recargo y Descuento</h2>
+        <span class="panel-tag">Resultado en tiempo real</span>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="base">Monto base</label>
+          <input type="number" id="base" value="250" step="any" oninput="calcPct()">
+        </div>
+        <div>
+          <label for="pct">Porcentaje (%)</label>
+          <input type="number" id="pct" value="16" step="any" oninput="calcPct()">
+        </div>
+        <div>
+          <button type="button" class="btn-primary" onclick="calcPct()">Actualizar cálculo</button>
+        </div>
+      </div>
+
+      <div class="metrics" id="metrics">
+        <div class="metric-card">
+          <div class="metric-label">Valor del porcentaje</div>
+          <div class="metric-value highlight" id="valPct">40.00</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Total con incremento (+%)</div>
+          <div class="metric-value positive" id="valMas">290.00</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Total con descuento (-%)</div>
+          <div class="metric-value" id="valMenos">210.00</div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Más herramientas rápidas</h2>
+    <div class="grid">
+      <!-- FIN_TARJETAS -->
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <span>© 2026 JBrayhanG · brayhangonzalez26@gmail.com</span>
+        <div class="footer-links">
+          <a href="https://jbrayhang.github.io/calculadoras-finanzas/privacidad.html">Privacidad</a>
+          <a href="https://jbrayhang.github.io/calculadoras-finanzas/terminos.html">Términos</a>
+          <a href="https://jbrayhang.github.io/calculadoras-finanzas/contacto.html">Contacto</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Las herramientas muestran resultados matemáticos orientativos a partir de los valores ingresados. Verifica siempre las normativas o tarifas aplicables en tu operación.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function fmt(num) {
+      return Number.isFinite(num)
+        ? num.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        : "0.00";
+    }
+
+    function calcPct() {
+      const b = parseFloat(document.getElementById("base").value) || 0;
+      const p = parseFloat(document.getElementById("pct").value) || 0;
+      const parte = b * (p / 100);
+
+      document.getElementById("valPct").textContent = fmt(parte);
+      document.getElementById("valMas").textContent = fmt(b + parte);
+      document.getElementById("valMenos").textContent = fmt(b - parte);
+    }
+
+    calcPct();
+  </script>
+</body>
+</html>
