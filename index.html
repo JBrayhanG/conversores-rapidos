@@ -3,274 +3,325 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Conversores Rápidos | Porcentajes, Impuestos y Cálculos Diarios</title>
+  <title>Conversores Rápidos de Porcentajes e Impuestos | JBrayhanG</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2317292521938938"
        crossorigin="anonymous"></script>
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #111827;
-      --surface-2: #172033;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.45);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --ok: #34d399;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-hover: #94a3b8;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --muted: #64748b;
+      --primary: #0f172a;
+      --accent: #0284c7;
+      --accent-soft: #f0f9ff;
+      --accent-border: #bae6fd;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #132038 0%, var(--bg) 52%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
       max-width: 980px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
-    .topbar {
+    /* Barra superior institucional */
+    .navbar {
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-      background: rgba(9, 13, 22, 0.82);
-      backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
 
-    .topbar-inner {
+    .navbar-inner {
+      min-height: 66px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      min-height: 62px;
+      flex-wrap: wrap;
     }
 
     .brand {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 700;
-      letter-spacing: -0.01em;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
     }
 
     .nav-links {
       display: flex;
-      gap: 18px;
+      gap: 20px;
       flex-wrap: wrap;
       font-size: 0.92rem;
     }
 
     .nav-links a {
-      color: var(--muted);
+      color: var(--text-secondary);
       text-decoration: none;
+      font-weight: 500;
       transition: color 0.15s ease;
     }
 
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { color: var(--accent); }
 
+    /* Cabecera */
     .hero {
-      padding: 40px 0 24px;
+      padding: 44px 0 24px;
     }
 
-    .trust-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: #7dd3fc;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 14px;
+    .breadcrumb {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
     }
 
     h1 {
       margin: 0 0 10px;
-      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+      font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
     }
 
     .subtitle {
       margin: 0;
-      color: var(--muted);
-      max-width: 68ch;
-      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 66ch;
+      font-size: 1.02rem;
     }
 
-    .panel {
-      background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+    /* Panel principal de cálculo */
+    .calc-panel {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px;
+      padding: 28px;
       margin: 24px 0 32px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+      box-shadow: var(--shadow-md);
     }
 
-    .panel-header {
+    .panel-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
+      gap: 10px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .panel-header h2 {
+    .panel-head h2 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
     }
 
-    .panel-tag {
-      font-size: 0.8rem;
-      color: var(--ok);
+    .live-badge {
+      font-size: 0.78rem;
       font-weight: 600;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #a7f3d0;
     }
 
-    .form-grid {
+    .controls-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 16px;
-      align-items: end;
+      margin-bottom: 24px;
     }
 
     label {
       display: block;
-      font-size: 0.88rem;
-      color: #cbd5e1;
+      font-size: 0.86rem;
       font-weight: 600;
+      color: var(--text);
       margin-bottom: 6px;
     }
 
-    input {
+    input, select {
       width: 100%;
       padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: var(--bg);
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
       color: var(--text);
-      font-size: 1rem;
+      font-size: 0.98rem;
       outline: none;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    input:focus {
+    input:focus, select:focus {
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
     }
 
-    .btn-primary {
-      width: 100%;
-      padding: 11px 18px;
-      border-radius: 10px;
-      border: none;
-      background: var(--accent);
-      color: #06121e;
-      font-weight: 700;
-      font-size: 0.96rem;
-      cursor: pointer;
-      transition: transform 0.12s ease, filter 0.15s ease;
-    }
-
-    .btn-primary:hover { filter: brightness(1.06); }
-    .btn-primary:active { transform: translateY(1px); }
-
-    .metrics {
+    .results-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
-      margin-top: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
     }
 
-    .metric-card {
-      background: rgba(9, 13, 22, 0.72);
+    .result-box {
+      background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 18px 20px;
     }
 
-    .metric-label {
-      font-size: 0.8rem;
+    .result-box.primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .result-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .result-amount {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .result-detail {
+      font-size: 0.85rem;
       color: var(--muted);
-      margin-bottom: 4px;
     }
 
-    .metric-value {
-      font-size: 1.25rem;
-      font-weight: 700;
+    /* Referencia de fórmulas */
+    .info-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-section h2 {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
       color: var(--text);
     }
 
-    .metric-value.highlight { color: var(--accent); }
-    .metric-value.positive { color: var(--ok); }
+    td { color: var(--text-secondary); }
 
+    /* Cuadrícula de herramientas adicionales */
     .section-title {
-      font-size: 1.05rem;
-      color: #cbd5e1;
       margin: 0 0 14px;
-      font-weight: 600;
+      font-size: 1.12rem;
+      letter-spacing: -0.015em;
     }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
+      margin-bottom: 44px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 20px;
       text-decoration: none;
       color: inherit;
       display: block;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .card:hover {
-      border-color: var(--border-strong);
       transform: translateY(-2px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
     }
 
     .card h3 {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       font-size: 1.05rem;
-      color: var(--accent);
+      color: var(--text);
     }
 
     .card p {
       margin: 0;
-      font-size: 0.92rem;
-      color: var(--muted);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
     }
 
+    /* Pie de página */
     footer {
-      margin-top: 52px;
+      background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 24px 0 36px;
-      color: var(--muted);
+      padding: 28px 0 36px;
       font-size: 0.88rem;
+      color: var(--muted);
     }
 
     .footer-row {
@@ -283,34 +334,35 @@
 
     .footer-links {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
     .footer-links a {
-      color: #cbd5e1;
+      color: var(--text-secondary);
       text-decoration: none;
+      font-weight: 500;
     }
 
     .footer-links a:hover { color: var(--accent); }
 
-    .disclaimer {
-      margin-top: 12px;
+    .note {
+      margin-top: 14px;
       font-size: 0.82rem;
-      color: #64748b;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
+  <header class="navbar">
+    <div class="container navbar-inner">
       <a class="brand" href="https://jbrayhang.github.io/">
-        <span class="brand-dot"></span>
+        <span class="brand-mark">JB</span>
         <span>JBrayhanG · Conversores</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Navegación">
         <a href="https://jbrayhang.github.io/">Inicio</a>
-        <a href="https://jbrayhang.github.io/calculadoras-finanzas/">Finanzas</a>
+        <a href="https://JBrayhanG.github.io/calculadoras-finanzas/">Finanzas</a>
         <a href="https://jbrayhang.github.io/JBrayhanG-comisiones-freelance/">Comisiones</a>
         <a href="https://jbrayhang.github.io/calculadoras-finanzas/contacto.html">Contacto</a>
       </nav>
@@ -319,50 +371,90 @@
 
   <main class="container">
     <section class="hero">
-      <div class="trust-pill">Cálculo instantáneo · Sin registro · Uso orientativo</div>
+      <div class="breadcrumb"><a href="https://jbrayhang.github.io/">Inicio</a> / Conversores Rápidos</div>
       <h1>Conversores Rápidos de Porcentajes e Impuestos</h1>
       <p class="subtitle">
-        Resuelve cálculos de porcentajes, recargos, IVA o descuentos en segundos con un desglose claro y transparente.
+        Calcula porcentajes, recargos por impuestos (IVA o Sales Tax) y rebajas sobre precios con desglose numérico claro y directo.
       </p>
     </section>
 
-    <section class="panel" aria-label="Calculadora de porcentajes e impuestos">
-      <div class="panel-header">
+    <section class="calc-panel" aria-label="Calculadora de porcentajes e impuestos">
+      <div class="panel-head">
         <h2>Calculadora de Porcentaje, Recargo y Descuento</h2>
-        <span class="panel-tag">Resultado en tiempo real</span>
+        <span class="live-badge">Actualización instantánea</span>
       </div>
 
-      <div class="form-grid">
+      <div class="controls-grid">
         <div>
           <label for="base">Monto base</label>
-          <input type="number" id="base" value="250" step="any" oninput="calcPct()">
+          <input type="number" id="base" value="250" min="0" step="0.01" oninput="calcPct()">
         </div>
         <div>
           <label for="pct">Porcentaje (%)</label>
-          <input type="number" id="pct" value="16" step="any" oninput="calcPct()">
+          <input type="number" id="pct" value="16" step="0.01" oninput="calcPct()">
         </div>
         <div>
-          <button type="button" class="btn-primary" onclick="calcPct()">Actualizar cálculo</button>
+          <label for="simbolo">Símbolo / Unidad</label>
+          <select id="simbolo" onchange="calcPct()">
+            <option value="$">$ (USD / Local)</option>
+            <option value="€">€ (EUR)</option>
+            <option value="">Sin símbolo (Numérico)</option>
+          </select>
         </div>
       </div>
 
-      <div class="metrics" id="metrics">
-        <div class="metric-card">
-          <div class="metric-label">Valor del porcentaje</div>
-          <div class="metric-value highlight" id="valPct">40.00</div>
+      <div class="results-grid">
+        <div class="result-box primary">
+          <div class="result-title">Monto del porcentaje</div>
+          <div class="result-amount" id="valPct">$40.00</div>
+          <div class="result-detail" id="detPct">Equivale al 16% de $250.00</div>
         </div>
-        <div class="metric-card">
-          <div class="metric-label">Total con incremento (+%)</div>
-          <div class="metric-value positive" id="valMas">290.00</div>
+
+        <div class="result-box">
+          <div class="result-title">Total con incremento (+%)</div>
+          <div class="result-amount" id="valMas">$290.00</div>
+          <div class="result-detail">Monto base más el porcentaje aplicado</div>
         </div>
-        <div class="metric-card">
-          <div class="metric-label">Total con descuento (-%)</div>
-          <div class="metric-value" id="valMenos">210.00</div>
+
+        <div class="result-box">
+          <div class="result-title">Total con descuento (-%)</div>
+          <div class="result-amount" id="valMenos">$210.00</div>
+          <div class="result-detail">Monto base menos el porcentaje aplicado</div>
         </div>
       </div>
     </section>
 
-    <h2 class="section-title">Más herramientas rápidas</h2>
+    <section class="info-section" aria-label="Fórmulas aplicadas">
+      <h2>Fórmulas de referencia</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Operación</th>
+            <th>Fórmula</th>
+            <th>Uso común</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Porcentaje de un monto</td>
+            <td>Monto × (Porcentaje ÷ 100)</td>
+            <td>Calcular comisiones, propinas o retenciones simples</td>
+          </tr>
+          <tr>
+            <td>Precio con recargo / impuesto</td>
+            <td>Monto + [Monto × (Porcentaje ÷ 100)]</td>
+            <td>Sumar IVA, impuesto a ventas o recargo a un subtotal</td>
+          </tr>
+          <tr>
+            <td>Precio con descuento</td>
+            <td>Monto − [Monto × (Porcentaje ÷ 100)]</td>
+            <td>Aplicar rebajas porcentuales sobre un precio base</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <h2 class="section-title">Más herramientas disponibles</h2>
     <div class="grid">
       <!-- FIN_TARJETAS -->
     </div>
@@ -373,32 +465,38 @@
       <div class="footer-row">
         <span>© 2026 JBrayhanG · brayhangonzalez26@gmail.com</span>
         <div class="footer-links">
-          <a href="https://jbrayhang.github.io/calculadoras-finanzas/privacidad.html">Privacidad</a>
-          <a href="https://jbrayhang.github.io/calculadoras-finanzas/terminos.html">Términos</a>
+          <a href="https://jbrayhang.github.io/calculadoras-finanzas/privacidad.html">Política de Privacidad</a>
+          <a href="https://jbrayhang.github.io/calculadoras-finanzas/terminos.html">Términos de Uso</a>
           <a href="https://jbrayhang.github.io/calculadoras-finanzas/contacto.html">Contacto</a>
         </div>
       </div>
-      <p class="disclaimer">
-        Las herramientas muestran resultados matemáticos orientativos a partir de los valores ingresados. Verifica siempre las normativas o tarifas aplicables en tu operación.
+      <p class="note">
+        Herramienta de cálculo orientativo. Revisa las tasas fiscales o condiciones comerciales vigentes antes de emitir comprobantes o cierres contables.
       </p>
     </div>
   </footer>
 
   <script>
-    function fmt(num) {
-      return Number.isFinite(num)
-        ? num.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    function fmtNum(val) {
+      return Number.isFinite(val)
+        ? val.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
         : "0.00";
     }
 
     function calcPct() {
       const b = parseFloat(document.getElementById("base").value) || 0;
       const p = parseFloat(document.getElementById("pct").value) || 0;
-      const parte = b * (p / 100);
+      const sym = document.getElementById("simbolo").value;
+      const prefix = sym ? `${sym} ` : "";
 
-      document.getElementById("valPct").textContent = fmt(parte);
-      document.getElementById("valMas").textContent = fmt(b + parte);
-      document.getElementById("valMenos").textContent = fmt(b - parte);
+      const parte = b * (p / 100);
+      const mas = b + parte;
+      const menos = b - parte;
+
+      document.getElementById("valPct").textContent = `${prefix}${fmtNum(parte)}`;
+      document.getElementById("detPct").textContent = `Equivale al ${p}% de ${prefix}${fmtNum(b)}`;
+      document.getElementById("valMas").textContent = `${prefix}${fmtNum(mas)}`;
+      document.getElementById("valMenos").textContent = `${prefix}${fmtNum(menos)}`;
     }
 
     calcPct();
